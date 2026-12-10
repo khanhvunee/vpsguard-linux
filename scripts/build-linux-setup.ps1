@@ -48,7 +48,7 @@ $header = @'
 #!/usr/bin/env bash
 set -euo pipefail
 
-# VPSGUARD LINUX-NX — Single-File Self-Extracting Installer
+# VPSGUARD Linux — Single-File Self-Extracting Installer
 PORT="${PORT:-3080}"
 INSTALL_DIR="${INSTALL_DIR:-/opt/vpsguard}"
 AUTO_YES=0
@@ -68,7 +68,7 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 echo "=========================================="
-echo "  VPSGUARD LINUX-NX — Setup Installer"
+echo "  VPSGUARD Linux — Setup Installer"
 echo "=========================================="
 
 if [[ $AUTO_YES -eq 0 && -t 0 ]]; then
@@ -125,7 +125,7 @@ echo "[3/5] Configuring settings (port $PORT)..."
 "$NODE_BIN" -e "
 const fs = require('fs');
 const p = '$INSTALL_DIR/data/settings.json';
-let cfg = { port: $PORT, host: '0.0.0.0', panelName: 'VPSGUARD', panelModel: 'LINUX-NX', defaultLang: 'vi' };
+let cfg = { port: $PORT, host: '0.0.0.0', panelName: 'VPSGUARD', panelModel: 'LINUX', defaultLang: 'vi' };
 if (fs.existsSync(p)) {
   try { cfg = { ...cfg, ...JSON.parse(fs.readFileSync(p, 'utf8')), port: $PORT }; } catch {}
 }
@@ -135,7 +135,7 @@ fs.writeFileSync(p, JSON.stringify(cfg, null, 2));
 echo "[4/5] Configuring systemd service & uninstaller..."
 cat >/etc/systemd/system/vpsguard.service <<EOF
 [Unit]
-Description=VPSGUARD LINUX-NX Monitor & Control Panel
+Description=VPSGUARD Linux Monitor & Control Panel
 After=network-online.target
 Wants=network-online.target
 
@@ -178,7 +178,7 @@ fi
 IP=$(hostname -I 2>/dev/null | awk '{print $1}' || echo "YOUR_VPS_IP")
 echo ""
 echo "=========================================="
-echo "  VPSGUARD LINUX-NX INSTALLED!"
+echo "  VPSGUARD LINUX INSTALLED!"
 echo "  Local : http://127.0.0.1:$PORT"
 echo "  Remote: http://$IP:$PORT"
 echo "  Status: systemctl status vpsguard"

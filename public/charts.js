@@ -1,4 +1,4 @@
-window.KeenCharts = (() => {
+window.TelemetryCharts = (() => {
   function niceScale(maxVal, minCeil = 1000) {
     const val = Math.max(maxVal * 1.2, minCeil);
     const pow = Math.pow(10, Math.floor(Math.log10(val)));
@@ -68,7 +68,7 @@ window.KeenCharts = (() => {
     }
     const yMax = maxFixed !== null ? maxFixed : niceScale(maxData, minScale);
 
-    // Dotted gridlines (Keenetic NX31 style)
+    // Dotted gridlines
     ctx.save();
     ctx.strokeStyle = 'rgba(127, 145, 168, 0.22)';
     ctx.lineWidth = 1;

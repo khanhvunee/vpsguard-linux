@@ -5,7 +5,7 @@
     csrfToken: null,
     needsSetup: false,
     panelName: 'VPSGUARD',
-    panelModel: 'LINUX-NX',
+    panelModel: 'LINUX',
     activeView: 'dashboard',
     sidebarCollapsed: localStorage.getItem('vpsguard_sidebar') === '1',
     ws: null,
@@ -423,7 +423,6 @@
           <section class="k-card">
             <div class="k-card-header">
               <span class="k-card-title">${esc(t('card_network_internet'))}</span>
-              <span class="drag-dots">${luIcon('grip-vertical', 14)}</span>
             </div>
 
             <div class="nic-hero">
@@ -480,7 +479,7 @@
               <div>
                 <div class="kv-item"><div class="kv-label">${esc(t('adapter_name'))}</div><div class="kv-value" id="d-ifname">${esc(primary?.name || '—')}</div></div>
                 <div class="kv-item"><div class="kv-label">${esc(t('if_index'))}</div><div class="kv-value mono" id="d-ifindex">${esc(primary?.ifIndex || '—')}</div></div>
-                <div class="kv-item"><div class="kv-label">${esc(t('link_speed'))}</div><div class="kv-value mono" id="d-linkspeed">${primary?.speed ? window.KeenCharts.formatBitRate(primary.speed) : '—'}</div></div>
+                <div class="kv-item"><div class="kv-label">${esc(t('link_speed'))}</div><div class="kv-value mono" id="d-linkspeed">${primary?.speed ? window.TelemetryCharts.formatBitRate(primary.speed) : '—'}</div></div>
                 <div class="kv-item"><div class="kv-label">${esc(t('mtu'))}</div><div class="kv-value mono" id="d-mtu">${esc(primary?.mtu || '—')}</div></div>
                 <div class="kv-item"><div class="kv-label">${esc(t('mac_address'))}</div><div class="kv-value mono" id="d-mac">${esc(primary?.mac || '—')}</div></div>
               </div>
@@ -515,7 +514,6 @@
           <section class="k-card">
             <div class="k-card-header">
               <span class="k-card-title">${esc(t('card_quick_actions'))}</span>
-              <span class="drag-dots">${luIcon('grip-vertical', 14)}</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
               <button class="btn btn-ghost" id="qa-flush-dns" ${!isAdmin ? 'disabled' : ''}>${luIcon('refresh-cw', 13)} ${esc(t('flush_dns'))}</button>
@@ -532,7 +530,6 @@
           <section class="k-card">
             <div class="k-card-header">
               <span class="k-card-title">${esc(t('card_my_resources'))}</span>
-              <span class="drag-dots">${luIcon('grip-vertical', 14)}</span>
             </div>
 
             <div class="kv-item">
@@ -580,7 +577,6 @@
           <section class="k-card">
             <div class="k-card-header">
               <span class="k-card-title">${esc(t('card_util_monitor'))}</span>
-              <span class="drag-dots">${luIcon('grip-vertical', 14)}</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
               <div class="seg-tabs">
@@ -607,7 +603,6 @@
           <section class="k-card">
             <div class="k-card-header">
               <span class="k-card-title">${esc(t('card_traffic_monitor'))}</span>
-              <span class="drag-dots">${luIcon('grip-vertical', 14)}</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px">
               <span style="color:var(--text-muted)">${esc(t('total_traffic_3m'))}:</span>
@@ -618,7 +613,6 @@
           <section class="k-card">
             <div class="k-card-header">
               <span class="k-card-title">${esc(t('card_storage_sessions'))}</span>
-              <span class="drag-dots">${luIcon('grip-vertical', 14)}</span>
             </div>
             <div id="d-volumes-list"></div>
             <div class="divider-line"></div>
@@ -695,8 +689,8 @@
     const primary = getPrimaryAdapter(tick);
     const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
-    const downStr = window.KeenCharts.formatBitRate((tick.net.rxBps || 0) * 8);
-    const upStr = window.KeenCharts.formatBitRate((tick.net.txBps || 0) * 8);
+    const downStr = window.TelemetryCharts.formatBitRate((tick.net.rxBps || 0) * 8);
+    const upStr = window.TelemetryCharts.formatBitRate((tick.net.txBps || 0) * 8);
 
     setTxt('d-uptime', fmtUptime(tick.uptimeSec));
     setTxt('d-up-rate', upStr);
@@ -721,12 +715,12 @@
 
     const canvas = document.getElementById('dash-net-canvas');
     if (canvas) {
-      window.KeenCharts.drawDualSeries(canvas, {
+      window.TelemetryCharts.drawDualSeries(canvas, {
         points: getNetPointsBits(),
         seriesA: { key: 'rxBits', color: '#38bdf8', fill: 'rgba(56, 189, 248, 0.16)' },
         seriesB: { key: 'txBits', color: '#22c55e', fill: 'rgba(34, 197, 94, 0.14)' },
         minScale: 100_000,
-        unitFormatter: window.KeenCharts.formatBitRate,
+        unitFormatter: window.TelemetryCharts.formatBitRate,
       });
     }
 
@@ -750,7 +744,7 @@
     setTxt('d-ram-used', `Used: ${fmtBytes(tick.mem.used)} / ${fmtBytes(tick.mem.total)}`);
     setTxt('d-ram-free', `Avail: ${fmtBytes(tick.mem.avail)} (Cache ${fmtBytes(tick.mem.cache)})`);
     setTxt('d-swap-val', `${fmtBytes(tick.mem.commit)} / ${fmtBytes(tick.mem.commitLimit)}`);
-    setTxt('d-disk-io', `R: ${window.KeenCharts.formatByteRate(tick.disk.readBps)} · W: ${window.KeenCharts.formatByteRate(tick.disk.writeBps)} (${tick.disk.activePct}%)`);
+    setTxt('d-disk-io', `R: ${window.TelemetryCharts.formatByteRate(tick.disk.readBps)} · W: ${window.TelemetryCharts.formatByteRate(tick.disk.writeBps)} (${tick.disk.activePct}%)`);
 
     const heatEl = document.getElementById('d-heatbar');
     if (heatEl) {
@@ -812,26 +806,26 @@
     const tick = state.latest;
     if (!tick) return;
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-    set('tr-live-rates', `↓ ${window.KeenCharts.formatBitRate((tick.net.rxBps || 0) * 8)}   ↑ ${window.KeenCharts.formatBitRate((tick.net.txBps || 0) * 8)}`);
-    set('tr-disk-rates', `R: ${window.KeenCharts.formatByteRate(tick.disk.readBps)}   W: ${window.KeenCharts.formatByteRate(tick.disk.writeBps)}`);
+    set('tr-live-rates', `↓ ${window.TelemetryCharts.formatBitRate((tick.net.rxBps || 0) * 8)}   ↑ ${window.TelemetryCharts.formatBitRate((tick.net.txBps || 0) * 8)}`);
+    set('tr-disk-rates', `R: ${window.TelemetryCharts.formatByteRate(tick.disk.readBps)}   W: ${window.TelemetryCharts.formatByteRate(tick.disk.writeBps)}`);
 
     let sumRx = 0, sumTx = 0;
     for (const h of state.history) { sumRx += h.rxBps || 0; sumTx += h.txBps || 0; }
     set('tr-3m', `${t('total_traffic_3m')}: ↓ ${fmtBytes(sumRx)}  ↑ ${fmtBytes(sumTx)}`);
 
-    window.KeenCharts.drawDualSeries(document.getElementById('tr-net-canvas'), {
+    window.TelemetryCharts.drawDualSeries(document.getElementById('tr-net-canvas'), {
       points: getNetPointsBits(),
       seriesA: { key: 'rxBits', color: '#38bdf8', fill: 'rgba(56, 189, 248, 0.18)' },
       seriesB: { key: 'txBits', color: '#22c55e', fill: 'rgba(34, 197, 94, 0.14)' },
       minScale: 100_000,
-      unitFormatter: window.KeenCharts.formatBitRate,
+      unitFormatter: window.TelemetryCharts.formatBitRate,
     });
-    window.KeenCharts.drawDualSeries(document.getElementById('tr-disk-canvas'), {
+    window.TelemetryCharts.drawDualSeries(document.getElementById('tr-disk-canvas'), {
       points: state.history,
       seriesA: { key: 'diskReadBps', color: '#38bdf8', fill: 'rgba(56, 189, 248, 0.15)' },
       seriesB: { key: 'diskWriteBps', color: '#f59e0b', fill: 'rgba(245, 158, 11, 0.14)' },
       minScale: 1024 * 100,
-      unitFormatter: window.KeenCharts.formatByteRate,
+      unitFormatter: window.TelemetryCharts.formatByteRate,
     });
 
     const tbody = document.getElementById('tr-nic-tbody');
@@ -840,9 +834,9 @@
         <tr>
           <td><strong>${esc(a.name)}</strong><div style="font-size:11px;color:var(--text-muted)">${esc(a.desc)}</div></td>
           <td><span class="status-pill ${a.status === 'Up' ? 'up' : 'down'}">${esc(a.status)}</span></td>
-          <td class="mono">${a.speed ? window.KeenCharts.formatBitRate(a.speed) : '—'}</td>
-          <td class="mono" style="color:var(--cyan-soft)">${window.KeenCharts.formatBitRate((a.rxBps || 0) * 8)}</td>
-          <td class="mono" style="color:var(--green)">${window.KeenCharts.formatBitRate((a.txBps || 0) * 8)}</td>
+          <td class="mono">${a.speed ? window.TelemetryCharts.formatBitRate(a.speed) : '—'}</td>
+          <td class="mono" style="color:var(--cyan-soft)">${window.TelemetryCharts.formatBitRate((a.rxBps || 0) * 8)}</td>
+          <td class="mono" style="color:var(--green)">${window.TelemetryCharts.formatBitRate((a.txBps || 0) * 8)}</td>
           <td class="mono">${fmtBytes(a.rxBytes)}</td>
           <td class="mono">${fmtBytes(a.txBytes)}</td>
           <td class="mono">${a.errors || 0}</td>
@@ -887,7 +881,7 @@
     set('cr-load', (tick.loadAvg || []).map((x) => Number(x).toFixed(2)).join(' / '));
     set('cr-ctx', String(tick.ctxSwitches));
 
-    window.KeenCharts.drawDualSeries(document.getElementById('cr-canvas'), {
+    window.TelemetryCharts.drawDualSeries(document.getElementById('cr-canvas'), {
       points: state.history,
       seriesA: { key: 'cpuPct', color: '#38bdf8', fill: 'rgba(56, 189, 248, 0.16)' },
       seriesB: { key: 'memPct', color: '#22c55e', fill: 'rgba(34, 197, 94, 0.12)' },
@@ -978,7 +972,7 @@
               </div>
               <div>
                 <div class="kv-item"><div class="kv-label">${esc(t('mac_address'))}</div><div class="kv-value mono">${esc(a.mac || '—')}</div></div>
-                <div class="kv-item"><div class="kv-label">${esc(t('link_speed'))} / MTU</div><div class="kv-value mono">${a.speed ? window.KeenCharts.formatBitRate(a.speed) : '—'} / ${a.mtu || '—'}</div></div>
+                <div class="kv-item"><div class="kv-label">${esc(t('link_speed'))} / MTU</div><div class="kv-value mono">${a.speed ? window.TelemetryCharts.formatBitRate(a.speed) : '—'} / ${a.mtu || '—'}</div></div>
               </div>
               <div>
                 <div class="kv-item"><div class="kv-label">${esc(t('dns_servers'))}</div><div class="kv-value mono">${esc((a.dns || []).join(', ') || '—')}</div></div>
@@ -1117,13 +1111,13 @@
     const tick = state.latest;
     if (!tick) return;
     const rateEl = document.getElementById('st-io-rate');
-    if (rateEl) rateEl.textContent = `R: ${window.KeenCharts.formatByteRate(tick.disk.readBps)} | W: ${window.KeenCharts.formatByteRate(tick.disk.writeBps)} | Active: ${tick.disk.activePct}%`;
-    window.KeenCharts.drawDualSeries(document.getElementById('st-canvas'), {
+    if (rateEl) rateEl.textContent = `R: ${window.TelemetryCharts.formatByteRate(tick.disk.readBps)} | W: ${window.TelemetryCharts.formatByteRate(tick.disk.writeBps)} | Active: ${tick.disk.activePct}%`;
+    window.TelemetryCharts.drawDualSeries(document.getElementById('st-canvas'), {
       points: state.history,
       seriesA: { key: 'diskReadBps', color: '#38bdf8', fill: 'rgba(56, 189, 248, 0.16)' },
       seriesB: { key: 'diskWriteBps', color: '#f59e0b', fill: 'rgba(245, 158, 11, 0.15)' },
       minScale: 1024 * 100,
-      unitFormatter: window.KeenCharts.formatByteRate,
+      unitFormatter: window.TelemetryCharts.formatByteRate,
     });
     const volsEl = document.getElementById('st-vols');
     if (volsEl) {
@@ -1974,7 +1968,7 @@
     const status = await api('/api/auth/status');
     state.needsSetup = status.needsSetup;
     state.panelName = status.panelName || 'VPSGUARD';
-    state.panelModel = status.panelModel || 'LINUX-NX';
+    state.panelModel = status.panelModel || 'LINUX';
     document.getElementById('auth-brand-name').textContent = state.panelName;
     document.getElementById('auth-brand-model').textContent = state.panelModel;
     if (!localStorage.getItem('vpsguard_lang') && status.defaultLang) state.lang = status.defaultLang;

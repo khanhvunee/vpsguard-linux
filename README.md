@@ -1,6 +1,6 @@
-# VPSGUARD LINUX-NX — Linux VPS Monitor & Control Panel
+# VPSGUARD — Linux VPS Monitor & Control Panel
 
-A real-time, Keenetic NX31-inspired monitoring and full administration web panel for **Linux VPS** (Ubuntu, Debian, CentOS, AlmaLinux, Rocky Linux, Arch, Alpine) — bilingual **English / Tiếng Việt**, responsive on desktop & mobile.
+A real-time monitoring and full administration web panel for **Linux VPS** (Ubuntu, Debian, CentOS, AlmaLinux, Rocky Linux, Arch, Alpine) — bilingual **English / Tiếng Việt**, responsive on desktop & mobile.
 
 > Looking for the Windows version? See **[vpsguard-windows](https://github.com/khanhvunee/vpsguard-windows)**.
 

@@ -1,7 +1,7 @@
 {
-  "name": "qlvpslinux",
+  "name": "vpsguard-linux",
   "version": "1.0.0",
-  "description": "Keenetic-style Real-Time Linux VPS Monitoring & Management Web Panel",
+  "description": "Real-time Linux VPS Monitoring & Control Web Panel",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -17,7 +17,7 @@
     "ufw",
     "dashboard"
   ],
-  "author": "qlvpslinux",
+  "author": "khanhvunee",
   "license": "MIT",
   "type": "commonjs",
   "dependencies": {

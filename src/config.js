@@ -9,7 +9,7 @@ const DEFAULT_SETTINGS = {
   port: Number(process.env.PORT) || 3080,
   host: process.env.HOST || '0.0.0.0',
   panelName: 'VPSGUARD',
-  panelModel: 'LINUX-NX',
+  panelModel: 'LINUX',
   defaultLang: 'vi',
   sessionTtlHours: 12,
   maxLoginAttempts: 5,
