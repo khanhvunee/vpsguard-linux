@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VPSGUARD LINUX-NX — Linux VPS Monitor & Control</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="auth-screen" class="auth-overlay hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-primary" id="auth-brand-name">VPSGUARD</span>
+        <span class="brand-model" id="auth-brand-model">LINUX-NX</span>
+      </div>
+      <div class="auth-lang-row">
+        <button type="button" class="lang-btn" data-lang-switch="vi">Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-lang-switch="en">English</button>
+      </div>
+      <h2 id="auth-title" class="auth-title">Đăng nhập hệ thống</h2>
+      <p id="auth-subtitle" class="auth-subtitle">Giám sát & quản trị Linux VPS theo thời gian thực</p>
+
+      <div id="auth-error" class="alert-banner error hidden"></div>
+
+      <form id="auth-form" autocomplete="on">
+        <div class="form-group">
+          <label for="auth-username" data-i18n="username">Tên đăng nhập</label>
+          <input id="auth-username" type="text" required autocomplete="username" placeholder="admin" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password" data-i18n="password">Mật khẩu</label>
+          <input id="auth-password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div id="auth-confirm-group" class="form-group hidden">
+          <label for="auth-password-confirm" data-i18n="confirm_password">Xác nhận mật khẩu</label>
+          <input id="auth-password-confirm" type="password" autocomplete="new-password" placeholder="••••••••" />
+        </div>
+        <div id="auth-totp-group" class="form-group hidden">
+          <label for="auth-totp" data-i18n="totp_code">Mã xác thực 2FA (6 số)</label>
+          <input id="auth-totp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+        </div>
+        <button id="auth-submit-btn" type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+      </form>
+      <div class="auth-footer">
+        <span data-i18n="auth_security_note">Bảo mật Scrypt + HttpOnly Session + CSRF + 2FA</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Menu">
+          <i data-lucide="menu" class="lu-icon"></i>
+        </button>
+        <div class="brand-wrap">
+          <span class="brand-primary" id="top-brand-name">VPSGUARD</span>
+          <span class="brand-model" id="top-brand-model">LINUX-NX</span>
+          <span class="host-pill" id="top-hostname">LINUX-VPS</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="ws-status-pill" class="live-pill offline">
+          <span class="dot"></span>
+          <span id="ws-status-text">CONNECTING</span>
+        </div>
+
+        <button id="alert-indicator" class="alert-chip hidden" type="button" title="Alerts">
+          <i data-lucide="alert-triangle" class="lu-icon" style="width:13px;height:13px"></i>
+          <span id="alert-count">0</span>
+        </button>
+
+        <div class="lang-switcher">
+          <button type="button" class="lang-pill" data-lang-switch="en">EN</button>
+          <button type="button" class="lang-pill" data-lang-switch="vi">VI</button>
+        </div>
+
+        <button id="quick-search-btn" class="icon-btn desktop-only-sm" type="button" title="Quick Search">
+          <i data-lucide="search" class="lu-icon"></i>
+        </button>
+
+        <button id="top-settings-btn" class="icon-btn" type="button" title="Settings">
+          <i data-lucide="settings" class="lu-icon"></i>
+        </button>
+
+        <div class="user-menu">
+          <span id="top-username" class="user-badge">admin</span>
+          <button id="logout-btn" class="btn btn-sm btn-ghost logout-btn" type="button" title="Logout">
+            <i data-lucide="log-out" class="lu-icon" style="width:13px;height:13px"></i>
+            <span class="logout-text" data-i18n="logout">Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+      <aside id="sidebar" class="sidebar">
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+        <button id="hide-menu-btn" class="hide-menu-btn" type="button">
+          <i data-lucide="panel-left-close" class="lu-icon" style="width:15px;height:15px"></i>
+          <span data-i18n="hide_menu">Ẩn menu</span>
+        </button>
+      </aside>
+
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close">
+          <i data-lucide="x" class="lu-icon"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/charts.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
